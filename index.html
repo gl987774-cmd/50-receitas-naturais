@@ -209,10 +209,12 @@
   .checkout-notice h2 { color: var(--urucum-escuro); font-size: clamp(1.45rem, 5vw, 1.8rem); }
   .checkout-notice p { margin: .9rem 0 0; }
   .checkout-notice .receiver-name { padding: .8rem; border-left: 4px solid var(--ouro); border-radius: 5px; background: #fff; }
+  .checkout-notice .notice-error { color: var(--urucum-escuro); font-size: .9rem; }
   .checkout-notice .notice-actions { display: grid; gap: .65rem; margin-top: 1.2rem; }
   .checkout-notice button { min-height: 3rem; padding: .7rem 1rem; border: 0; border-radius: 999px; font: inherit; font-weight: 700; cursor: pointer; }
   .checkout-notice .continue { background: #078448; color: #fff; }
   .checkout-notice .continue:disabled { cursor: wait; opacity: .65; }
+  .botao-comprar[aria-disabled="true"] { cursor: not-allowed; opacity: .7; }
 
   .depoimentos { text-align: center; }
   .marca-aspas { display: block; font-family: Georgia, "Times New Roman", serif; font-size: 7rem; line-height: .6; height: 3.6rem; color: var(--ouro); margin-bottom: .4rem; }
@@ -346,7 +348,7 @@
       <p class="de" data-de2>De <s>R$&nbsp;99,00</s> por apenas</p>
       <div class="preco" data-preco aria-label="34 reais e 90 centavos"><span class="rs" data-moeda>R$</span><span class="val" data-val>34</span><span class="cent" data-cent>,90</span></div>
       <div class="botao-wrap">
-        <a class="botao-comprar" data-checkout href="/checkout/50-remedios-naturais">COMPRAR AGORA</a>
+        <a class="botao-comprar" data-checkout href="#">COMPRAR AGORA</a>
       </div>
       <p class="so-pdf">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/></svg>
@@ -443,7 +445,7 @@
 
     </div>
     <div class="cta-meio">
-      <a class="botao-comprar" data-checkout href="/checkout/50-remedios-naturais">COMPRAR AGORA</a>
+      <a class="botao-comprar" data-checkout href="#">COMPRAR AGORA</a>
     </div>
   </div>
 </section>
@@ -496,7 +498,7 @@
       <p class="de" data-de2>De <s>R$&nbsp;99,00</s> por apenas</p>
       <div class="preco" data-preco aria-label="34 reais e 90 centavos"><span class="rs" data-moeda>R$</span><span class="val" data-val>34</span><span class="cent" data-cent>,90</span></div>
       <div class="botao-wrap">
-        <a class="botao-comprar" data-checkout href="/checkout/50-remedios-naturais">COMPRAR AGORA</a>
+        <a class="botao-comprar" data-checkout href="#">COMPRAR AGORA</a>
       </div>
       <p class="termina">Promoção termina em <strong data-t="resumo">--:--</strong></p>
     </div>
@@ -534,7 +536,7 @@
     <p class="aviso"><strong>Aviso legal e isenção de responsabilidade.</strong> Este material tem caráter exclusivamente educativo e informativo e reúne conhecimentos tradicionais e o uso popular de plantas medicinais. Não substitui consulta, diagnóstico ou tratamento médico e não promete cura de doenças; os resultados variam de pessoa para pessoa. Natural não significa isento de riscos: plantas podem causar alergias, ter contraindicações e interagir com medicamentos. Gestantes, lactantes, crianças, idosos e pessoas com doenças ou em uso de medicamentos devem consultar um profissional de saúde antes de qualquer uso. O uso das informações é de responsabilidade de cada leitor, e os autores e vendedores não se responsabilizam por reações adversas, danos ou prejuízos decorrentes do uso inadequado do conteúdo. Em caso de mal-estar ou emergência, interrompa o uso e procure atendimento médico.</p>
   </div>
 </footer>
-<div class="compra-fixa" id="compra-fixa"><a class="botao-comprar" data-checkout href="/checkout/50-remedios-naturais">COMPRAR AGORA · <span data-moeda>R$</span>&nbsp;<span data-preco-txt>34,90</span></a></div>
+<div class="compra-fixa" id="compra-fixa"><a class="botao-comprar" data-checkout href="#">COMPRAR AGORA · <span data-moeda>R$</span>&nbsp;<span data-preco-txt>34,90</span></a></div>
 
 <div class="visor" id="visor" role="dialog" aria-modal="true" aria-label="Página ampliada">
   <button type="button" class="fechar" id="fechar">Fechar</button>
@@ -547,8 +549,9 @@
   <p class="receiver-name"><strong>Nome do recebedor:</strong> Gabriel dos Santos Lucas</p>
   <p>Meu Sobrinho</p>
   <p>O pagamento será recebido por essa conta do Mercado Pago, responsável pelo recebimento dos pedidos.</p>
+  <p class="notice-error" id="checkout-unavailable" role="status" hidden>O link de pagamento ainda não foi configurado. Assim que estiver disponível, você poderá continuar por aqui.</p>
   <div class="notice-actions">
-    <button class="continue" id="continue-to-checkout" type="button">Continuar para o checkout</button>
+    <button class="continue" id="continue-to-checkout" type="button" disabled>Continuar para o pagamento</button>
   </div>
 </dialog>
 
@@ -556,22 +559,22 @@
   var DURACAO_MINUTOS = 15;
 
   (function () {
+    var CHECKOUT_URL = "";
     var notice = document.getElementById("checkout-notice");
     var continueButton = document.getElementById("continue-to-checkout");
-    var checkoutUrl = null;
+    var checkoutUnavailable = document.getElementById("checkout-unavailable");
+    var checkoutUrl = CHECKOUT_URL || null;
 
     document.querySelectorAll("[data-checkout]").forEach(function (link) {
+      link.href = CHECKOUT_URL || "#";
+      link.setAttribute("aria-disabled", String(!CHECKOUT_URL));
       link.addEventListener("click", function (event) {
-        if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-
-        var destination = new URL(link.href, location.href);
-        var match = destination.pathname.match(/^\/checkout\/([a-z0-9-]{1,80})$/);
-        if (destination.origin !== location.origin || !match) return;
-
         event.preventDefault();
-        checkoutUrl = destination.href;
+        checkoutUrl = CHECKOUT_URL || null;
+        continueButton.disabled = !checkoutUrl;
+        checkoutUnavailable.hidden = Boolean(checkoutUrl);
         if (!notice.open) notice.showModal();
-        continueButton.focus();
+        if (checkoutUrl) continueButton.focus();
       });
     });
 
