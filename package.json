@@ -8,10 +8,10 @@
     "test": "node --experimental-strip-types --test"
   },
   "dependencies": {
-    "@supabase/supabase-js": "^2.120.1"
+    "@supabase/supabase-js": "^2.120.1",
+    "@types/node": "^26.6.12"
   },
   "devDependencies": {
-    "@types/node": "^26.6.12",
     "typescript": "^7.0.2"
   }
 }
