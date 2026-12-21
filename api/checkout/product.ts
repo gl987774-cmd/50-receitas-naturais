@@ -105,7 +105,6 @@ const handler: ApiHandler = async (request, response) => {
           }
         : null,
       mercadoPagoPublicKey: optionalEnv("MERCADOPAGO_PUBLIC_KEY"),
-      pixReceiverName: optionalEnv("PIX_RECEIVER_NAME"),
     });
   } catch (error) {
     const code = error instanceof Error ? error.message : "unknown";

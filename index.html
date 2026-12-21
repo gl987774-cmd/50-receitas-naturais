@@ -209,7 +209,6 @@
   .checkout-notice h2 { color: var(--urucum-escuro); font-size: clamp(1.45rem, 5vw, 1.8rem); }
   .checkout-notice p { margin: .9rem 0 0; }
   .checkout-notice .receiver-name { padding: .8rem; border-left: 4px solid var(--ouro); border-radius: 5px; background: #fff; }
-  .checkout-notice .notice-error { color: var(--urucum-escuro); font-size: .9rem; }
   .checkout-notice .notice-actions { display: grid; gap: .65rem; margin-top: 1.2rem; }
   .checkout-notice button { min-height: 3rem; padding: .7rem 1rem; border: 0; border-radius: 999px; font: inherit; font-weight: 700; cursor: pointer; }
   .checkout-notice .continue { background: #078448; color: #fff; }
@@ -545,12 +544,11 @@
 <dialog class="checkout-notice" id="checkout-notice" aria-labelledby="checkout-notice-title">
   <h2 id="checkout-notice-title">🔒 AVISO IMPORTANTE</h2>
   <p>Antes de confirmar seu pagamento, confira o nome do recebedor.</p>
-  <p class="receiver-name"><strong>Nome do recebedor:</strong> <span id="checkout-receiver-name" aria-live="polite">Carregando…</span></p>
+  <p class="receiver-name"><strong>Nome do recebedor:</strong> Gabriel dos Santos Lucas</p>
   <p>Meu Sobrinho</p>
   <p>O pagamento será recebido por essa conta do Mercado Pago, responsável pelo recebimento dos pedidos.</p>
-  <p class="notice-error" id="checkout-notice-error" role="status" hidden></p>
   <div class="notice-actions">
-    <button class="continue" id="continue-to-checkout" type="button" disabled>Carregando…</button>
+    <button class="continue" id="continue-to-checkout" type="button">Continuar para o checkout</button>
   </div>
 </dialog>
 
@@ -559,11 +557,8 @@
 
   (function () {
     var notice = document.getElementById("checkout-notice");
-    var receiverName = document.getElementById("checkout-receiver-name");
-    var noticeError = document.getElementById("checkout-notice-error");
     var continueButton = document.getElementById("continue-to-checkout");
     var checkoutUrl = null;
-    var requestNumber = 0;
 
     document.querySelectorAll("[data-checkout]").forEach(function (link) {
       link.addEventListener("click", function (event) {
@@ -575,46 +570,8 @@
 
         event.preventDefault();
         checkoutUrl = destination.href;
-        var currentRequest = ++requestNumber;
-        receiverName.textContent = "Carregando…";
-        noticeError.hidden = true;
-        noticeError.textContent = "";
-        continueButton.disabled = true;
-        continueButton.textContent = "Carregando…";
         if (!notice.open) notice.showModal();
-
-        fetch("/api/checkout/product?slug=" + encodeURIComponent(match[1]), {
-          headers: { Accept: "application/json" },
-        })
-          .then(function (response) {
-            if (!response.ok) throw new Error("checkout_product_unavailable");
-            return response.json();
-          })
-          .then(function (data) {
-            if (currentRequest !== requestNumber) return;
-            var name = typeof data.pixReceiverName === "string"
-              ? data.pixReceiverName.trim()
-              : "";
-            receiverName.textContent = name || "Ainda não configurado";
-            if (!name) {
-              noticeError.textContent =
-                "O nome do recebedor ainda não foi configurado. Você poderá continuar para o checkout e conferir as opções disponíveis.";
-              noticeError.hidden = false;
-            }
-          })
-          .catch(function () {
-            if (currentRequest !== requestNumber) return;
-            receiverName.textContent = "Não foi possível consultar agora";
-            noticeError.textContent =
-              "Não conseguimos carregar os dados neste momento. Você poderá conferir as informações novamente no checkout.";
-            noticeError.hidden = false;
-          })
-          .then(function () {
-            if (currentRequest !== requestNumber) return;
-            continueButton.disabled = false;
-            continueButton.textContent = "Continuar para o checkout";
-            continueButton.focus();
-          });
+        continueButton.focus();
       });
     });
 

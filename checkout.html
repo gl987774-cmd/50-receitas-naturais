@@ -234,7 +234,7 @@
       const confirmReceiverButton = document.getElementById("confirm-receiver");
       let product = null;
       let orderBump = null;
-      let receiverName = null;
+      const receiverName = "Gabriel dos Santos Lucas";
       let publicKey = null;
       let cardBrickController = null;
       let selectedMethod = "pix";
@@ -314,7 +314,7 @@
 
       function setBusy(busy) {
         submitting = busy;
-        pixButton.disabled = busy || !receiverName;
+        pixButton.disabled = busy;
         cardMethod.disabled = busy || !publicKey;
         pixMethod.disabled = busy;
         orderBumpInput.disabled = busy || !orderBump;
@@ -492,10 +492,6 @@
       });
       whatsappInput.addEventListener("input", validateWhatsApp);
       pixButton.addEventListener("click", () => {
-        if (!receiverName) {
-          showError("O Pix ainda não está disponível porque o titular do recebedor não foi configurado.");
-          return;
-        }
         const confirmedKey = `beyond-pix-confirmed:${slug}`;
         if (sessionStorage.getItem(confirmedKey) === "true") {
           startOrder("pix");
@@ -538,7 +534,6 @@
             data.orderBump.price_cents > 0
               ? data.orderBump
               : null;
-          receiverName = data.pixReceiverName;
           publicKey = data.mercadoPagoPublicKey;
           document.title = `Finalizar compra — ${product.name}`;
           document.getElementById("product-name").textContent = product.name;
