@@ -204,6 +204,16 @@
   .visor.aberto { display: flex; }
   .visor img { max-height: 88vh; width: auto; max-width: 100%; border-radius: 8px; }
   .visor .fechar { position: absolute; top: .75rem; right: .75rem; font: inherit; font-weight: 700; font-size: 1.1rem; cursor: pointer; background: var(--urucum); color: #fff; border: 2px solid #fff; border-radius: 12px; padding: .8rem 1.3rem; min-height: 3rem; }
+  .checkout-notice { width: min(calc(100% - 2rem), 30rem); padding: 1.4rem; border: 2px solid var(--ouro); border-radius: 18px; background: var(--marfim); color: var(--tinta); box-shadow: 0 20px 55px rgba(0,0,0,.4); }
+  .checkout-notice::backdrop { background: rgba(12,8,6,.78); }
+  .checkout-notice h2 { color: var(--urucum-escuro); font-size: clamp(1.45rem, 5vw, 1.8rem); }
+  .checkout-notice p { margin: .9rem 0 0; }
+  .checkout-notice .receiver-name { padding: .8rem; border-left: 4px solid var(--ouro); border-radius: 5px; background: #fff; }
+  .checkout-notice .notice-error { color: var(--urucum-escuro); font-size: .9rem; }
+  .checkout-notice .notice-actions { display: grid; gap: .65rem; margin-top: 1.2rem; }
+  .checkout-notice button { min-height: 3rem; padding: .7rem 1rem; border: 0; border-radius: 999px; font: inherit; font-weight: 700; cursor: pointer; }
+  .checkout-notice .continue { background: #078448; color: #fff; }
+  .checkout-notice .continue:disabled { cursor: wait; opacity: .65; }
 
   .depoimentos { text-align: center; }
   .marca-aspas { display: block; font-family: Georgia, "Times New Roman", serif; font-size: 7rem; line-height: .6; height: 3.6rem; color: var(--ouro); margin-bottom: .4rem; }
@@ -337,7 +347,7 @@
       <p class="de" data-de2>De <s>R$&nbsp;99,00</s> por apenas</p>
       <div class="preco" data-preco aria-label="34 reais e 90 centavos"><span class="rs" data-moeda>R$</span><span class="val" data-val>34</span><span class="cent" data-cent>,90</span></div>
       <div class="botao-wrap">
-        <a class="botao-comprar" data-checkout href="https://pay.wiapy.com/kmM09DrOQDL">COMPRAR AGORA</a>
+        <a class="botao-comprar" data-checkout href="/checkout/50-remedios-naturais">COMPRAR AGORA</a>
       </div>
       <p class="so-pdf">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/></svg>
@@ -434,7 +444,7 @@
 
     </div>
     <div class="cta-meio">
-      <a class="botao-comprar" data-checkout href="https://pay.wiapy.com/kmM09DrOQDL">COMPRAR AGORA</a>
+      <a class="botao-comprar" data-checkout href="/checkout/50-remedios-naturais">COMPRAR AGORA</a>
     </div>
   </div>
 </section>
@@ -487,7 +497,7 @@
       <p class="de" data-de2>De <s>R$&nbsp;99,00</s> por apenas</p>
       <div class="preco" data-preco aria-label="34 reais e 90 centavos"><span class="rs" data-moeda>R$</span><span class="val" data-val>34</span><span class="cent" data-cent>,90</span></div>
       <div class="botao-wrap">
-        <a class="botao-comprar" data-checkout href="https://pay.wiapy.com/kmM09DrOQDL">COMPRAR AGORA</a>
+        <a class="botao-comprar" data-checkout href="/checkout/50-remedios-naturais">COMPRAR AGORA</a>
       </div>
       <p class="termina">Promoção termina em <strong data-t="resumo">--:--</strong></p>
     </div>
@@ -511,7 +521,7 @@
     </details>
     <details>
       <summary>Como faço a compra?</summary>
-      <p>Toque no botão "Comprar agora". Você será levado a uma página de pagamento, onde escolhe a forma de pagar e finaliza a compra.</p>
+      <p>Toque no botão "Comprar agora". Antes de ir ao checkout, aparecerá um aviso para você conferir o nome do recebedor. Depois, escolha a forma de pagamento e finalize a compra.</p>
     </details>
   </div>
 </section>
@@ -525,113 +535,93 @@
     <p class="aviso"><strong>Aviso legal e isenção de responsabilidade.</strong> Este material tem caráter exclusivamente educativo e informativo e reúne conhecimentos tradicionais e o uso popular de plantas medicinais. Não substitui consulta, diagnóstico ou tratamento médico e não promete cura de doenças; os resultados variam de pessoa para pessoa. Natural não significa isento de riscos: plantas podem causar alergias, ter contraindicações e interagir com medicamentos. Gestantes, lactantes, crianças, idosos e pessoas com doenças ou em uso de medicamentos devem consultar um profissional de saúde antes de qualquer uso. O uso das informações é de responsabilidade de cada leitor, e os autores e vendedores não se responsabilizam por reações adversas, danos ou prejuízos decorrentes do uso inadequado do conteúdo. Em caso de mal-estar ou emergência, interrompa o uso e procure atendimento médico.</p>
   </div>
 </footer>
-<div class="compra-fixa" id="compra-fixa"><a class="botao-comprar" data-checkout href="https://pay.wiapy.com/kmM09DrOQDL">COMPRAR AGORA · <span data-moeda>R$</span>&nbsp;<span data-preco-txt>34,90</span></a></div>
+<div class="compra-fixa" id="compra-fixa"><a class="botao-comprar" data-checkout href="/checkout/50-remedios-naturais">COMPRAR AGORA · <span data-moeda>R$</span>&nbsp;<span data-preco-txt>34,90</span></a></div>
 
 <div class="visor" id="visor" role="dialog" aria-modal="true" aria-label="Página ampliada">
   <button type="button" class="fechar" id="fechar">Fechar</button>
   <img id="visor-img" src="" alt="">
 </div>
 
-<script>
-  /* ============================================================
-     PREÇO, MOEDA E CHECKOUT POR PAÍS
-     ============================================================ */
-  (function () {
-    var CHECKOUT_INTL = "https://pay.wiapy.com/kmM09DrOQDL";
-    var PRECO = 14.90, PRECO_DE = 42.90;
-    var MOEDA = {"BR":"BRL","US":"USD","PT":"EUR","ES":"EUR","FR":"EUR","IT":"EUR","DE":"EUR","GB":"GBP","CA":"CAD","AU":"AUD","JP":"JPY","MX":"MXN","AR":"ARS","CL":"CLP","CO":"COP","PE":"PEN","UY":"UYU","PY":"PYG","BO":"BOB","EC":"USD","VE":"VES","IN":"INR","CN":"CNY","KR":"KRW","RU":"RUB","ZA":"ZAR","NG":"NGN","EG":"EGP","TR":"TRY","AE":"AED","SA":"SAR","IL":"ILS","CH":"CHF","SE":"SEK","NO":"NOK","DK":"DKK","FI":"EUR","NL":"EUR","BE":"EUR","AT":"EUR","IE":"EUR","PL":"PLN","CZ":"CZK","HU":"HUF","RO":"RON","GR":"EUR"};
-    var K_PAIS = "pais-visitante", K_TAXAS = "taxas-usd";
-
-    function pronto(fn) { if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", fn); else fn(); }
-    function todos(sel, fn) { document.querySelectorAll(sel).forEach(fn); }
-    function buscar(url, leitor) {
-      var ctl = window.AbortController ? new AbortController() : null;
-      var t = setTimeout(function () { if (ctl) ctl.abort(); }, 3500);
-      return fetch(url, ctl ? { signal: ctl.signal } : {}).then(function (r) { clearTimeout(t); if (!r.ok) throw 0; return leitor(r); });
-    }
-
-    function formatar(valor, moeda) {
-      try {
-        var nf = new Intl.NumberFormat("en", { style: "currency", currency: moeda });
-        var simb = "", inteiro = "", dec = "";
-        nf.formatToParts(valor).forEach(function (p) {
-          if (p.type === "currency") simb = p.value;
-          else if (p.type === "integer" || p.type === "group") inteiro += p.value;
-          else if (p.type === "decimal" || p.type === "fraction") dec += p.value;
-        });
-        if (moeda === "USD") simb = "US$";
-        return { simb: simb, inteiro: inteiro, dec: dec, num: inteiro + dec, txt: simb + "\u00a0" + inteiro + dec };
-      } catch (e) { return null; }
-    }
-
-    function mostrarPrecos(moeda, taxa) {
-      var a = formatar(PRECO * taxa, moeda), b = formatar(PRECO_DE * taxa, moeda);
-      if (!a || !b) { if (moeda !== "USD") mostrarPrecos("USD", 1); return; }
-      todos("[data-moeda]", function (e) { e.textContent = a.simb; });
-      todos("[data-val]", function (e) { e.textContent = a.inteiro; });
-      todos("[data-cent]", function (e) { e.textContent = a.dec; });
-      todos("[data-preco-txt]", function (e) { e.textContent = a.num; });
-      todos("[data-de]", function (e) { e.textContent = "de " + b.txt + " por apenas "; });
-      todos("[data-de2]", function (e) {
-        e.textContent = "De ";
-        var s = document.createElement("s"); s.textContent = b.txt; e.appendChild(s);
-        e.appendChild(document.createTextNode(" por apenas"));
-      });
-      todos("[data-preco]", function (e) { e.setAttribute("aria-label", a.txt); });
-    }
-
-    function trocarCheckout() { todos("[data-checkout]", function (a) { a.href = CHECKOUT_INTL; }); }
-
-    function obterTaxas(cb) {
-      try { var c = JSON.parse(sessionStorage.getItem(K_TAXAS) || "null"); if (c && c.r) return cb(c.r); } catch (e) {}
-      function ok(r) { try { sessionStorage.setItem(K_TAXAS, JSON.stringify({ r: r })); } catch (e) {} cb(r); }
-      buscar("https://open.er-api.com/v6/latest/USD", function (r) { return r.json(); })
-        .then(function (d) { if (!d || !d.rates) throw 0; ok(d.rates); })
-        .catch(function () {
-          buscar("https://cdn.jsdelivr.net/npm/@fawazahmed0/currency-api@latest/v1/currencies/usd.json", function (r) { return r.json(); })
-            .then(function (d) {
-              if (!d || !d.usd) throw 0;
-              var r = {}; Object.keys(d.usd).forEach(function (k) { r[k.toUpperCase()] = d.usd[k]; });
-              ok(r);
-            })
-            .catch(function () { cb(null); });
-        });
-    }
-
-    function aplicar(pais) {
-      if (!pais || pais === "BR") return;
-      pronto(function () {
-        trocarCheckout();
-        var moeda = MOEDA[pais] || "USD";
-        if (moeda === "USD") return mostrarPrecos("USD", 1);
-        obterTaxas(function (r) {
-          var t = r && Number(r[moeda]);
-          if (t > 0 && isFinite(t)) mostrarPrecos(moeda, t); else mostrarPrecos("USD", 1);
-        });
-      });
-    }
-
-    var cache = null;
-    try { cache = sessionStorage.getItem(K_PAIS); } catch (e) {}
-    if (cache) return aplicar(cache);
-
-    function guardar(pais) {
-      pais = String(pais || "").trim().toUpperCase();
-      if (!/^[A-Z]{2}$/.test(pais)) return false;
-      try { sessionStorage.setItem(K_PAIS, pais); } catch (e) {}
-      aplicar(pais);
-      return true;
-    }
-    buscar("https://get.geojs.io/v1/ip/country.json", function (r) { return r.json(); })
-      .then(function (d) { if (!guardar(d && d.country)) throw 0; })
-      .catch(function () {
-        buscar("https://ipapi.co/country/", function (r) { return r.text(); }).then(guardar).catch(function () {});
-      });
-  })();
-</script>
+<dialog class="checkout-notice" id="checkout-notice" aria-labelledby="checkout-notice-title">
+  <h2 id="checkout-notice-title">🔒 AVISO IMPORTANTE</h2>
+  <p>Antes de confirmar seu pagamento, confira o nome do recebedor.</p>
+  <p class="receiver-name"><strong>Nome do recebedor:</strong> <span id="checkout-receiver-name" aria-live="polite">Carregando…</span></p>
+  <p>Meu Sobrinho</p>
+  <p>O pagamento será recebido por essa conta do Mercado Pago, responsável pelo recebimento dos pedidos.</p>
+  <p class="notice-error" id="checkout-notice-error" role="status" hidden></p>
+  <div class="notice-actions">
+    <button class="continue" id="continue-to-checkout" type="button" disabled>Carregando…</button>
+  </div>
+</dialog>
 
 <script>
   var DURACAO_MINUTOS = 15;
+
+  (function () {
+    var notice = document.getElementById("checkout-notice");
+    var receiverName = document.getElementById("checkout-receiver-name");
+    var noticeError = document.getElementById("checkout-notice-error");
+    var continueButton = document.getElementById("continue-to-checkout");
+    var checkoutUrl = null;
+    var requestNumber = 0;
+
+    document.querySelectorAll("[data-checkout]").forEach(function (link) {
+      link.addEventListener("click", function (event) {
+        if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+
+        var destination = new URL(link.href, location.href);
+        var match = destination.pathname.match(/^\/checkout\/([a-z0-9-]{1,80})$/);
+        if (destination.origin !== location.origin || !match) return;
+
+        event.preventDefault();
+        checkoutUrl = destination.href;
+        var currentRequest = ++requestNumber;
+        receiverName.textContent = "Carregando…";
+        noticeError.hidden = true;
+        noticeError.textContent = "";
+        continueButton.disabled = true;
+        continueButton.textContent = "Carregando…";
+        if (!notice.open) notice.showModal();
+
+        fetch("/api/checkout/product?slug=" + encodeURIComponent(match[1]), {
+          headers: { Accept: "application/json" },
+        })
+          .then(function (response) {
+            if (!response.ok) throw new Error("checkout_product_unavailable");
+            return response.json();
+          })
+          .then(function (data) {
+            if (currentRequest !== requestNumber) return;
+            var name = typeof data.pixReceiverName === "string"
+              ? data.pixReceiverName.trim()
+              : "";
+            receiverName.textContent = name || "Ainda não configurado";
+            if (!name) {
+              noticeError.textContent =
+                "O nome do recebedor ainda não foi configurado. Você poderá continuar para o checkout e conferir as opções disponíveis.";
+              noticeError.hidden = false;
+            }
+          })
+          .catch(function () {
+            if (currentRequest !== requestNumber) return;
+            receiverName.textContent = "Não foi possível consultar agora";
+            noticeError.textContent =
+              "Não conseguimos carregar os dados neste momento. Você poderá conferir as informações novamente no checkout.";
+            noticeError.hidden = false;
+          })
+          .then(function () {
+            if (currentRequest !== requestNumber) return;
+            continueButton.disabled = false;
+            continueButton.textContent = "Continuar para o checkout";
+            continueButton.focus();
+          });
+      });
+    });
+
+    continueButton.addEventListener("click", function () {
+      if (checkoutUrl) location.assign(checkoutUrl);
+    });
+  })();
 
   (function () {
     var CHAVE = "promo-fim";
